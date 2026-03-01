@@ -2,6 +2,7 @@ const express = require('express');
 const axios = require('axios');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
 const { URL } = require('url');
 require('dotenv').config();
 
@@ -98,5 +99,12 @@ app.get('/api/download', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+// Serve built client assets if present (server/public)
+const staticDir = path.join(__dirname, 'public');
+if (fs.existsSync(staticDir)) {
+  app.use(express.static(staticDir));
+  app.get('*', (req, res) => res.sendFile(path.join(staticDir, 'index.html')));
+}
 
 app.listen(PORT, () => console.log(`Server listening on http://localhost:${PORT}`));

@@ -1,0 +1,11 @@
+{
+  "name": "find-movie-image-package",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "package": "node ./scripts/package.js"
+  },
+  "dependencies": {
+    "archiver": "^5.3.1"
+  }
+}
